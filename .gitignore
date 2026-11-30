@@ -1,0 +1,18 @@
+# Omnitrix — keep engagement data and artifacts out of git
+__pycache__/
+*.pyc
+out/
+.venv/
+venv/
+
+# engagement-scoped (may contain creds / findings / target data)
+memory/ownership-cache/
+memory/submissions*.json
+engagements/*/creds*
+engagements/*/*-creds*
+engagements/*/out/
+*.creds.txt
+greybox-creds.txt
+
+# local overrides
+.claude/settings.local.json
