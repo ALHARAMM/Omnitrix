@@ -1,0 +1,58 @@
+# GRW Trading FZE / dropXL — YesWeHack VDP/BBP engagement scope
+# Authorized active testing (program explicitly invites it). Keep every rule below.
+engagement: grw-dropxl
+platform: yeswehack
+authorized: true
+
+scope_in:
+  - "*.grwtrading.com"
+  - "*.dropxl.com"
+scope_out:
+  - "everything not listed in scope_in"
+
+# Hard rules of engagement (from the program)
+rules:
+  mandatory_user_agent_suffix: " -BugBounty-grw-trading-fze-31337 "
+  hunting_requirements:
+    - "Test only from the authorized hunter's environment: VPN + YesWeHack-registered identity."
+    - "KYC must be validated before submitting reports."
+  traffic: "No automated scanners / high-traffic tools. Low-and-slow, targeted only."
+  proof_ceiling: "Minimal PoC. Never exfiltrate/copy/modify/delete data. No DoS. IDOR = read ONE adjacent object."
+  disclosure: "No public disclosure, full or partial."
+  accounts: "Self-register synthetic accounts with a YWH email alias. Throwaway passwords, stored off-repo."
+
+# What to report (qualifying) vs ignore (non-qualifying)
+qualifying:
+  - sqli
+  - xss            # impactful, not self-XSS
+  - rce
+  - idor           # + BOLA (two-account)
+  - priv-esc       # horizontal + vertical
+  - auth-bypass    # broken authentication
+  - business-logic
+  - lfi
+  - rfi
+  - xxe
+  - ssrf           # with real impact (not blind-only w/o PoC)
+  - xspa
+  - cors           # real impact
+  - csrf           # real impact
+  - open-redirect
+non_qualifying_skip:
+  - clickjacking
+  - missing-security-headers
+  - self-xss
+  - user-enumeration
+  - rate-limiting
+  - graphql-introspection
+  - blind-ssrf-without-poc
+  - info-disclosure-without-poc
+  - csv-injection
+  - ssl-tls-best-practices
+  - dos
+
+# Omnitrix execution config (low-and-slow)
+engine:
+  budget_max_rounds: 4
+  budget_max_intents: 40
+  transport: "UATransport(suffix) -> Burp -> target"   # UA enforced on every request
