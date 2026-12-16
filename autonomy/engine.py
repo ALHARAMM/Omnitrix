@@ -193,11 +193,13 @@ class Worker:
 
 
 class AutonomousEngine:
-    def __init__(self, engagement, transport=None, evidence_root="out/evidence",
+    def __init__(self, engagement, transport=None, evidence_root=None,
                  gate: ApprovalGate | None = None, learn_store=None, budget: Budget | None = None,
                  auth_context=None):
+        from core.paths import EVIDENCE_ROOT
         self.engagement = engagement
         self.transport = transport or DirectHTTPTransport()
+        evidence_root = evidence_root or str(EVIDENCE_ROOT)
         self.engine = EvidenceEngine(evidence_root, transport=self.transport)
         self.evidence_root = evidence_root
         self.assets = AssetGraph()

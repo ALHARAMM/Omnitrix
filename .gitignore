@@ -16,3 +16,7 @@ greybox-creds.txt
 
 # local overrides
 .claude/settings.local.json
+.mcp.json
+
+# engagement scope files (contain target-specific data)
+engagements/

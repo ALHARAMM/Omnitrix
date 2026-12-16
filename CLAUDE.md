@@ -93,4 +93,5 @@ bug-bounty target. Solved techniques feed the learning loop as ground-truth rule
 ## Conventions
 - Pure standard library. No third-party runtime deps; external tools
   (burp/gau/katana/trufflehog/aws) are optional and guarded.
-- Scan output / evidence under `out/`; learned rules under `memory/rules.json`.
+- Scan output / evidence under `~/out/` (outside the repo — override with
+  `OMNITRIX_OUT`); learned rules under `memory/rules.json`.

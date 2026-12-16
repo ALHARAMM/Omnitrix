@@ -21,11 +21,12 @@ from core.compliance import proof_ceiling
 
 class CrossAccountTester:
     def __init__(self, engagement, auth_ctx, inner_transport=None,
-                 evidence_root="out/evidence", state=None):
+                 evidence_root=None, state=None):
+        from core.paths import EVIDENCE_ROOT
         self.engagement = engagement
         self.auth = auth_ctx
         self.inner = inner_transport or DirectHTTPTransport()
-        self.engine = EvidenceEngine(evidence_root, transport=self.inner)
+        self.engine = EvidenceEngine(evidence_root or str(EVIDENCE_ROOT), transport=self.inner)
         self.state = state
 
     def _send_as(self, account, url):

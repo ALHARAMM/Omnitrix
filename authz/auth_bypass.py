@@ -17,10 +17,11 @@ from core.compliance import proof_ceiling
 
 class AuthBypassTester:
     def __init__(self, engagement, inner_transport=None,
-                 evidence_root="out/evidence", state=None):
+                 evidence_root=None, state=None):
+        from core.paths import EVIDENCE_ROOT
         self.engagement = engagement
         self.inner = inner_transport or DirectHTTPTransport()
-        self.engine = EvidenceEngine(evidence_root, transport=self.inner)
+        self.engine = EvidenceEngine(evidence_root or str(EVIDENCE_ROOT), transport=self.inner)
         self.state = state
 
     def _get(self, url, headers):
